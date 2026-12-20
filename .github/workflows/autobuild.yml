@@ -253,7 +253,10 @@ jobs:
             # returns non-zero on a symlink trip, so the `if` would falsely
             # report [MISSING] even when the flag is present.
             strings llama-server llama-cli lib*.so* > /tmp/allsyms.txt 2>/dev/null || true
-            for s in chonk nemochonk sniper prefetch moe-cache mtp gdp3; do
+            # verified against the 2026-12-20 dry-run: "sniper" is the patch's
+            # NAME, not a string it adds -- its feature strings are the
+            # LLAMA_MOE_CACHE_SPLIT_JOIN / LLAMA_CUDA_GRAPH_SLOTS env vars.
+            for s in chonk nemochonk split_join graph_slots prefetch moe-cache mtp gdp3; do
               if grep -qi -- "$s" /tmp/allsyms.txt; then
                 echo "  [ok] $s"
               else
