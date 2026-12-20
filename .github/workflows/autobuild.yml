@@ -381,7 +381,7 @@ jobs:
             echo "- \`...-cudaNN.N.tar.gz\`: **bundled** -- ships libcudart/libcublas/libcublasLt flat in \`bin/\`; the host needs only the NVIDIA driver."
             echo "- \`...-cudaNN.N-system.tar.gz\`: **system CUDA** -- binaries only; the host supplies its own CUDA toolkit/runtime."
             echo
-            echo "Both carry RUNPATH \`\\$ORIGIN\`; \`run_chonk.sh\` resolves \`bin/\` relative to the bundle root automatically."
+            echo "Both carry RUNPATH \`\$ORIGIN\`; \`run_chonk.sh\` resolves \`bin/\` relative to the bundle root automatically."
             echo
             echo "## Usage (NemoChonk)"
             echo '```'
